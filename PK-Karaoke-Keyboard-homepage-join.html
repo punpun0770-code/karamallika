@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b0d1f"><title>PK Karaoke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3b0d1f;--vel:#5a1a30;--brass:#e6b04b;--ink:#fff1d6;--mute:#c79ba8;--on:#2a0914;--d:"Kanit",system-ui,sans-serif;--b:"IBM Plex Sans Thai",system-ui,sans-serif;--line:#7a3149;--dock:#2a0914}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--b)}
+button{font:500 15px var(--b);color:var(--ink);background:var(--vel);border:0;border-radius:8px;padding:11px 16px;cursor:pointer;touch-action:manipulation}
+button.p{background:var(--brass);color:var(--on)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+input{font:inherit;color:var(--ink);background:var(--vel);border:1px solid var(--line);border-radius:8px;padding:12px;width:100%}
+svg{width:22px;height:22px;fill:currentColor;display:block;margin:auto}[hidden]{display:none!important}
+.s{color:var(--mute)}
+body{--bh:0px;--pr:0px;--pb:0px}body.st{--bh:52px}
+#tv{position:fixed;left:0;top:0;right:var(--pr);bottom:calc(var(--pb) + var(--bh));background:#000;overflow:hidden}#player{width:100%;height:100%}
+#lp{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
+#lt{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:700 clamp(24px,4vw,56px)/1.3 var(--d);pointer-events:none}
+#fq{position:absolute;top:12px;left:12px;z-index:4;background:#fff;color:#000;padding:8px 8px 6px;border-radius:10px;text-align:center;font:700 16px var(--d);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 2px 12px rgba(0,0,0,.5)}#fq div{line-height:0}#fq b{display:block;margin-top:4px}
+.fx{border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}.fx p{margin:0 0 6px}.fx .sk span:first-child{min-width:64px;text-align:left}.fx .sk span:last-child{min-width:44px}
+#ov{position:absolute;inset:0;z-index:5;background:var(--bg);overflow:auto}
+.lb{min-height:100%;display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:center;padding:6vw}
+.l h1{font:700 clamp(72px,16vw,240px)/1 var(--d);margin:0;color:var(--brass);letter-spacing:.04em;text-transform:uppercase}
+.l p{font-size:clamp(18px,2.2vw,32px);margin:.4em 0;max-width:22em}.l button{font:700 24px var(--d);padding:16px 48px;margin-top:14px}
+.r{justify-self:center;text-align:center}
+#qb{background:#fff;padding:16px;border-radius:12px;width:max-content;margin:auto}#qb img,#qb canvas{display:block}
+#uu{font-size:14px;word-break:break-all;max-width:320px;margin:10px auto}
+.warn{max-width:320px;margin:10px auto;font-size:14px;color:var(--brass)}.row{display:flex;gap:8px;margin:10px 0}
+#bar{position:fixed;left:0;right:var(--pr);bottom:var(--pb);height:52px;z-index:4;display:flex;gap:12px;align-items:center;padding:0 16px;background:var(--dock);font-size:18px}#bar button{padding:8px 12px;font-size:14px}
+#bar span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#tap{position:absolute;inset:0;z-index:8;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center}#tap button{font:700 26px var(--d);padding:18px 48px}
+@media(max-width:720px){.lb{grid-template-columns:1fr;padding:24px}}
+#rm{max-width:560px;margin:auto;padding:16px 16px 210px}
+.hd{display:flex;align-items:baseline;gap:10px}.hd b{font:700 26px var(--d);color:var(--brass);letter-spacing:.06em;text-transform:uppercase}.hd small{color:var(--mute);flex:1}
+.join-code{text-transform:uppercase;letter-spacing:.14em;font:700 24px var(--d);text-align:center}.join-panel{margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:10px}.member-box{margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:10px;max-width:440px}.member-box h3{margin:0 0 8px;font:700 20px var(--d);color:var(--brass)}.member-list{display:flex;flex-wrap:wrap;gap:8px}.member-chip{background:var(--vel);border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:14px}.tabs{display:flex;gap:24px;margin:14px 0;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border-radius:0;padding:10px 0;color:var(--mute);font:500 17px var(--d);border-bottom:3px solid transparent}
+.tabs .on{color:var(--ink);border-color:var(--brass)}
+label{color:var(--mute);font-size:14px;display:flex;gap:8px;align-items:center}label input{width:auto}
+.it{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--vel)}
+.it img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--vel)}
+.it span{flex:1;font-size:15px;min-width:0}.it em{display:block;font-style:normal;color:var(--mute);font-size:13px}
+.it button{padding:9px 12px;font-size:14px}.now{display:block}.now span{font:500 18px var(--d)}.now .row{margin-top:10px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--dock);border-top:1px solid var(--line);padding:10px 10px calc(8px + env(safe-area-inset-bottom))}.bt{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:6px}
+.dock button{background:none;padding:6px 0;font-size:11px;color:var(--mute);min-width:0}.dock button.p{background:var(--brass);color:var(--on)}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;left:auto;max-width:min(340px,calc(100vw - 28px));background:var(--dock);color:var(--ink);border:1px solid var(--brass);padding:10px 14px;border-radius:12px;z-index:9999;font-weight:500;box-shadow:0 8px 28px #0008;animation:toastIn .18s ease-out}.toast b{color:var(--brass)}@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.empty{color:var(--mute);padding:20px 0}
+#pn{position:fixed;left:0;right:0;bottom:0;height:62vh;z-index:10;background:var(--bg);display:flex;flex-direction:column;border-top:2px solid var(--line)}#pn #rm{flex:1;overflow:auto;max-width:none;width:100%;margin:0;padding:12px 16px 16px}#pn .dock{position:static}body.pn{--pb:62vh}
+.dock{z-index:11}.hd #cl{margin-left:auto}.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.home-join-code{width:190px;max-width:100%;font:700 22px var(--d);letter-spacing:.14em;text-align:center;text-transform:uppercase;height:58px}.home-join-code::placeholder{font:500 14px var(--b);letter-spacing:0}
+.kg{border:1px solid var(--line);border-radius:8px;padding:14px;margin:12px 0}.kg ol{padding-left:20px;margin:8px 0}.kg li{margin:4px 0}.kg a{color:var(--brass)}
+@media(min-width:900px){:root{--pw:460px}#pn{left:auto;top:0;height:auto;width:var(--pw);border-top:0;border-left:2px solid var(--line)}body.pn{--pr:var(--pw);--pb:0px}}
+#player{pointer-events:none}
+.themes{display:flex;gap:12px;margin:12px 0 0}.chip{width:28px;height:28px;padding:0;border-radius:50%;border:3px solid transparent;outline:1px solid var(--line)}.chip.sel{border-color:var(--ink)}
+.nt{font:500 15px var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute);margin-top:6px}.sk span{min-width:34px;text-align:center}
+input[type=range]{flex:1;width:auto;padding:0;border:0;background:none;accent-color:var(--brass);height:26px}
+input:-webkit-autofill{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 40px var(--vel) inset}
+html[data-th=midnight]{--bg:#0b1630;--vel:#16264d;--brass:#4cc9f0;--ink:#eaf4ff;--mute:#8aa3c7;--on:#04101f;--line:#2b427a;--dock:#07102a}
+html[data-th=neon]{--bg:#1a0b2e;--vel:#2d1650;--brass:#ff4fa3;--ink:#fff0fa;--mute:#b79bd0;--on:#2a0420;--line:#4b2a7a;--dock:#12071f}
+html[data-th=forest]{--bg:#0b2a22;--vel:#14463a;--brass:#b8e04a;--ink:#effbe6;--mute:#8fb8a8;--on:#0a1f05;--line:#24705c;--dock:#07201a}
+html[data-th=mono]{--bg:#000;--vel:#1a1a1a;--brass:#fff;--ink:#fff;--mute:#aaa;--on:#000;--line:#555;--dock:#000}
+#click{position:absolute;inset:0;z-index:3;cursor:pointer}
+#fl{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;z-index:4;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:fl .7s forwards}#fl svg{width:44px;height:44px}
+@keyframes fl{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.4)}}
+.bs{display:flex;flex-direction:column;gap:6px}.bs button{white-space:nowrap}
+.it.kbd-selected{outline:2px solid var(--brass);outline-offset:2px;border-radius:10px}
+
+/* ChatGPT-style shortcut hints: a compact bubble above the hovered control */
+#pk-hover-tip{position:fixed;z-index:100000;display:none;max-width:min(280px,calc(100vw - 24px));padding:7px 12px;border-radius:999px;background:#303030;color:#fff;font:500 13px/1.25 var(--b);white-space:normal;text-align:center;box-shadow:0 3px 12px #0006;pointer-events:none;transform:translate(-50%,-100%);opacity:0;transition:opacity .12s ease}
+#pk-hover-tip.show{display:block;opacity:1}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="bit"><feColorMatrix type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0 1"/><feFuncG type="discrete" tableValues="0 1"/><feFuncB type="discrete" tableValues="0 1"/></feComponentTransfer></filter></svg>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<div id="app"></div>
+<script>
+addEventListener('error',e=>{const d=document.createElement('pre');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fff;color:#000;padding:8px;font-size:12px;white-space:pre-wrap;margin:0';d.textContent='ข้อผิดพลาด: '+e.message+' (บรรทัด '+(e.lineno||'?')+')';document.body.appendChild(d)});
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),isRemote=Q.has('r');
+const LS={g:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const THEMES=[['stage','#e6b04b'],['midnight','#4cc9f0'],['neon','#ff4fa3'],['forest','#b8e04a'],['mono','#ffffff']];
+function setTheme(n){document.documentElement.dataset.th=n;LS.s('pkTheme',n);const m=document.querySelector('meta[name=theme-color]'),b=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(m&&b)m.content=b}
+setTheme(LS.g('pkTheme')||'stage');
+const room=(isRemote?(Q.get('r')||''):Math.random().toString(36).slice(2,8)).toLowerCase().replace(/[^a-z0-9]/g,'');
+if(!isRemote)LS.s('pkRoom',room);
+const T='pkaraoke/'+room,B=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081','wss://mqtt.eclipseprojects.io:443/mqtt'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IC={play:'M8 5v14l11-7z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',next:'M6 5l9 7-9 7zM17 5h2v14h-2z',prev:'M18 5l-9 7 9 7zM5 5h2v14H5z',slow:'M19 5v14L8 12zM6 5h2v14H6z',fast:'M5 5v14l11-7zM16 5h2v14h-2z'};
+const ic=n=>`<svg viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
+let S={queue:[],hist:[],now:null,playing:false,rate:1,key:0,vol:100,fx:{v:100,b:0,t:0}};
+/* ส่งข้อความผ่านหลาย broker พร้อมกัน เพื่อให้ทีวีกับมือถือเจอกันแม้เครือข่ายบล็อกบางตัว */
+const uid=Math.random().toString(36).slice(2,8),seen=new Set();let cls=[];
+function connect(onmsg,sub,onup,onmember){if(typeof mqtt==='undefined'){onup(false);return}
+ const upd=()=>onup(cls.some(c=>c.connected));
+ B.forEach(u=>{let c;try{c=mqtt.connect(u,{reconnectPeriod:4000,connectTimeout:8000})}catch(e){return}cls.push(c);
+  c.on('connect',()=>{c.subscribe(T+sub);if(onmember)c.subscribe(T+'/members/#');upd()});c.on('close',upd);c.on('error',()=>{});
+  c.on('message',(t,m)=>{try{const o=JSON.parse(m);if(t.startsWith(T+'/members/')){if(onmember)onmember(t.slice((T+'/members/').length),o.d);return}if(seen.has(o.i))return;seen.add(o.i);if(seen.size>300)seen.delete(seen.values().next().value);onmsg(o.d)}catch(e){}})})}
+const pub=(s,d,r)=>{const m=JSON.stringify({i:uid+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d});cls.forEach(c=>c.connected&&c.publish(T+s,m,{retain:!!r}))};
+const isPub=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
+const base=()=>isPub?location.href.split('?')[0].split('#')[0]:LS.g('pkBase');
+function qr(el,url,n,lv){el.innerHTML='';try{if(typeof QRCode==='undefined')throw 0;new QRCode(el,{text:url,width:n,height:n,correctLevel:QRCode.CorrectLevel[lv||'M']})}
+ catch(e){const i=new Image(n,n);i.alt='QR';i.src='https://api.qrserver.com/v1/create-qr-code/?size='+n+'x'+n+'&margin=0&data='+encodeURIComponent(url);el.appendChild(i)}}
+
+/* ค้นหา YouTube: ถ้ามี API key ใช้ของ Google ถ้าไม่มีลองเว็บกระจกสาธารณะ (Piped/Invidious) พร้อมกันหลายตัว */
+async function ytSearch(q){const k=LS.g('pkKey');
+ if(k){const r=await(await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=15&q='+encodeURIComponent(q)+'&key='+k)).json();
+  if(r.error)throw new Error(r.error.message);
+  return r.items.map(i=>({id:i.id.videoId,title:new DOMParser().parseFromString(i.snippet.title,'text/html').body.textContent,ch:i.snippet.channelTitle}))}
+ const E=encodeURIComponent(q),tm=u=>Promise.race([fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),new Promise((_,j)=>setTimeout(j,7000))]);
+ const nz=a=>{if(!a||!a.length)throw 0;return a};
+ const t=[...['https://pipedapi.kavin.rocks','https://api.piped.private.coffee','https://pipedapi.adminforge.de'].map(h=>tm(h+'/search?q='+E+'&filter=videos').then(d=>nz(d.items.filter(x=>x.url&&x.url.includes('v=')).map(x=>({id:x.url.split('v=')[1].slice(0,11),title:x.title,ch:x.uploaderName}))))),
+  ...['https://inv.nadeko.net','https://yewtu.be','https://invidious.nerdvpn.de'].map(h=>tm(h+'/api/v1/search?type=video&q='+E).then(d=>nz(d.map(x=>({id:x.videoId,title:x.title,ch:x.author})))))];
+ return Promise.any(t)}
+
+/* หน้าเลือกเพลง/ควบคุม ใช้ร่วมกันทั้งบนมือถือ (ส่งผ่านเน็ต) และบนคอม (ส่งตรงเข้าเครื่อง) */
+function mountRemote(root,send,onClose){
+  let res=[],got=false,t0=Date.now;
+  root.innerHTML=`<div id="rm"><div class="join-panel" style="margin:0 0 14px;padding:14px"><b style="display:block;margin-bottom:8px">เข้าร่วมห้องด้วยรหัส</b><div class="row"><input id="joinRoomCode" class="join-code" maxlength="20" placeholder="ABC123" aria-label="รหัสห้อง" autocapitalize="characters" autocomplete="off"><button class="p" id="joinRoomBtn">เข้าห้อง</button></div><p class="s" style="font-size:12px;margin:7px 0 0">กรอกรหัสห้องที่แสดงบนหน้าจอ Host</p></div><div class="hd"><b>${esc(room)}</b><small id="cs"></small><button id="cfg">ตั้งค่า</button>${onClose?'<button id="cl">ปิด</button>':''}</div>
+  <div class="themes" id="thm"></div><div class="tabs"><button data-t="s" class="on">ค้นหาเพลง</button><button data-t="q" id="tq">คิว</button></div>
+  <div id="vs"><div id="kg" class="kg" hidden><b>ตั้งค่าค้นหาเพลง (ทำครั้งเดียว ฟรี)</b><ol>
+<li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">สร้างโปรเจกต์</a> ตั้งชื่ออะไรก็ได้ แล้วกด Create</li>
+<li>เปิด <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">หน้า YouTube Data API v3</a> แล้วกด Enable</li>
+<li>เปิด <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">หน้า Credentials</a> กด Create credentials แล้วเลือก API key จากนั้นคัดลอก</li>
+<li>วางรหัสในช่องด้านล่าง กดบันทึก</li></ol>
+<div class="row"><input id="ki" placeholder="วาง API key ที่นี่"><button class="p" id="ks">บันทึก</button></div><p id="km" class="s"></p></div>${onClose?'<div class="row"><button id="lf">เพิ่มไฟล์เพลงจากเครื่องนี้ (MP3 / MP4)</button><input type="file" id="fi" accept="audio/*,video/*" multiple hidden></div>':''}<div class="row"><input id="q" placeholder="ชื่อเพลง หรือวางลิงก์ YouTube" enterkeyhint="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="p" id="sb">ค้นหา</button></div>
+  <label><input type="checkbox" id="kk" checked>เติมคำว่า karaoke ให้อัตโนมัติ</label><p class="s" style="font-size:11px;margin:4px 0">คีย์บอร์ด: ↑ ↓ เลือกเพลง · Enter เพิ่มคิว · Shift+Enter เล่นถัดไป · 1 ค้นหา · 2 คิว</p><div id="res"><p class="empty">พิมพ์ชื่อเพลงแล้วกดค้นหา</p></div></div>
+  <div id="vq" hidden><div id="now"></div>
+  <div id="fx" class="fx" hidden><p><b>ปรับเสียง (ไฟล์จากเครื่อง)</b></p>
+  <div class="sk"><span>เสียงร้อง</span><input type="range" id="fv" min="0" max="200" value="100"><span id="fvn">100%</span></div>
+  <div class="sk"><span>เบส</span><input type="range" id="fb" min="-10" max="10" value="0"><span id="fbn">0</span></div>
+  <div class="sk"><span>แหลม</span><input type="range" id="ft" min="-10" max="10" value="0"><span id="ftn">0</span></div>
+  <p class="s" style="font-size:12px;margin-top:8px">เสียงร้อง 0% = ตัดเสียงร้อง (ได้ผลกับเพลงสเตอริโอ เสียงอื่นที่อยู่กลางภาพเสียงอาจเบาลงด้วย) 100% = ปกติ 200% = เสียงร้องดังขึ้น</p></div><div id="ql"></div></div><p class="s" style="font-size:12px;margin-top:24px">เวอร์ชัน 13</p></div>
+  <div class="dock"><div id="np"><div class="nt" id="nt">ยังไม่มีเพลงที่เล่น</div>
+  <div class="sk"><span id="tc">0:00</span><input type="range" id="sk" min="0" max="100" value="0" step="1" aria-label="เวลา"><span id="td">0:00</span></div>
+  <div class="sk"><span>เสียง</span><input type="range" id="vo" min="0" max="100" value="100" aria-label="เสียง"><span id="vn">100</span></div></div>
+  <div class="bt"><button id="pv">${ic('prev')}ก่อนหน้า</button><button id="rsl">${ic('slow')}ช้าลง</button><button id="kdn">คีย์ −</button><button class="p" id="pz"></button><button id="kup">คีย์ +</button><button id="rfa">${ic('fast')}เร็วขึ้น</button><button id="nx">${ic('next')}ถัดไป</button></div></div>`;
+  const joinRoom=()=>{const code=($('#joinRoomCode').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);if(code.length<3){toast('กรุณาใส่รหัสห้องอย่างน้อย 3 ตัว');return}location.href=location.pathname+'?r='+encodeURIComponent(code.toLowerCase())};
+  $('#joinRoomBtn').onclick=joinRoom;$('#joinRoomCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();joinRoom()}});
+  if(onClose){$('#lf').onclick=()=>$('#fi').click();$('#fi').onchange=e=>{[...e.target.files].forEach(f=>send({t:'addfile',title:f.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(f)}));e.target.value=''}}
+  [['fv','v','%'],['fb','b',''],['ft','t','']].forEach(([id,k,u])=>{const el=$('#'+id);let last=0;
+   el.addEventListener('input',()=>{$('#'+id+'n').textContent=el.value+u;const n=Date.now();if(n-last>120){last=n;send({t:'fx',k,v:+el.value})}});
+   el.addEventListener('change',()=>send({t:'fx',k,v:+el.value}))});
+  const rate=d=>{const v=Math.min(2,Math.max(.25,+(S.rate+d).toFixed(2)));send({t:'rate',v});toast('ความเร็ว '+Math.round(v*100)+'%')};
+  const keyShift=d=>send({t:'key',v:d});
+  $('#pv').onclick=()=>send({t:'prev'});$('#pz').onclick=()=>send({t:'pause'});$('#nx').onclick=()=>send({t:'next'});$('#rsl').onclick=()=>rate(-.1);$('#rfa').onclick=()=>rate(.1);$('#kdn').onclick=()=>keyShift(-1);$('#kup').onclick=()=>keyShift(1);
+  if(onClose)$('#cl').onclick=onClose;
+  let drag=false;const fmt=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+  $('#sk').addEventListener('input',()=>{drag=true;$('#tc').textContent=fmt($('#sk').value)});
+  $('#sk').addEventListener('change',()=>{send({t:'seek',v:+$('#sk').value});setTimeout(()=>drag=false,700)});
+  let vt=0;$('#vo').addEventListener('input',()=>{$('#vn').textContent=$('#vo').value;const n=Date.now();if(n-vt>150){vt=n;send({t:'vol',v:+$('#vo').value})}});
+  $('#vo').addEventListener('change',()=>send({t:'vol',v:+$('#vo').value}));
+  const pos=p=>{if(drag)return;const k=$('#sk');k.max=Math.max(1,Math.floor(p.d||1));k.value=Math.floor(p.c||0);$('#tc').textContent=fmt(p.c);$('#td').textContent=fmt(p.d)};
+  const thm=$('#thm');thm.innerHTML=THEMES.map(([n,c])=>`<button class="chip" data-th="${n}" style="background:${c}" aria-label="ธีม ${n}"></button>`).join('');
+  const mark=()=>thm.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.th==document.documentElement.dataset.th));
+  thm.querySelectorAll('button').forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);mark()});mark();
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{$('#vs').hidden=b.dataset.t!='s';$('#vq').hidden=b.dataset.t!='q';document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b))});
+  $('#kg').hidden=!!LS.g('pkKey');
+  $('#cfg').onclick=()=>{$('#vs').hidden=false;$('#kg').hidden=!$('#kg').hidden};
+  $('#ks').onclick=async()=>{const k=$('#ki').value.trim();if(!k)return;$('#km').textContent='กำลังทดสอบ';
+   try{const r=await(await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&q=karaoke&key='+encodeURIComponent(k))).json();
+    if(r.error)throw new Error(r.error.message);LS.s('pkKey',k);$('#kg').hidden=true;toast('บันทึก key แล้ว ค้นหาเพลงได้เลย');window.onKey&&window.onKey()}
+   catch(e){$('#km').textContent='ใช้ไม่ได้: '+e.message}};
+  async function title(id){try{return(await(await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://youtu.be/'+id))).json()).title}catch(e){return 'YouTube '+id}}
+  function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2100)}
+  mountRemote.notify=toast;
+  async function add(id,t,nx){t=t||await title(id);send({t:'add',id,title:t,next:!!nx});toast((nx?'จะเล่นเป็นเพลงถัดไป: ':'เพิ่มเข้าคิวแล้ว: ')+t)}
+  async function search(){const v=$('#q').value.trim();if(!v)return;
+   const m=v.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);if(m)return add(m[1]);
+   $('#res').innerHTML='<p class="empty">กำลังค้นหา</p>';
+   try{res=await ytSearch(v+($('#kk').checked&&!/karaoke|คาราโอเกะ/i.test(v)?' karaoke':''));
+    kbdIndex=-1;$('#res').innerHTML=res.map((x,i)=>`<div class="it"><img src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" alt=""><span>${esc(x.title)}<em>${esc(x.ch||'')}</em></span><div class="bs"><button class="p" data-a="${i}">เพิ่มคิว</button><button data-b="${i}">เล่นถัดไป</button></div></div>`).join('');
+    document.querySelectorAll('[data-a]').forEach(b=>{b.onclick=()=>add(res[b.dataset.a].id,res[b.dataset.a].title);b.title='คีย์ลัด: Enter — เพิ่มเข้าคิว'});
+    document.querySelectorAll('[data-b]').forEach(b=>{b.onclick=()=>add(res[b.dataset.b].id,res[b.dataset.b].title,true);b.title='คีย์ลัด: Shift + Enter — เล่นเป็นเพลงถัดไป'});
+   }catch(e){$('#res').innerHTML='<p class="empty">ค้นหาไม่ได้ในตอนนี้ (บริการค้นหาฟรีอาจล่ม) วางลิงก์ YouTube ลงช่องด้านบนแทนได้ หรือใส่ API key ที่ปุ่มตั้งค่า'+(e&&e.message?'<br>'+esc(e.message):'')+'</p>'}}
+  $('#sb').title='คลิกเพื่อค้นหา';
+  $('#pv').title='คีย์ลัด: P — เพลงก่อนหน้า';
+  $('#pz').title='คีย์ลัด: Spacebar — เล่น / หยุด';
+  $('#nx').title='คีย์ลัด: N — ข้ามเพลง';
+  $('#rsl').title='ลดความเร็วลง 10%';
+  $('#rfa').title='เพิ่มความเร็วขึ้น 10%';
+  $('#kdn').title='ลดคีย์ลง 1 ขั้น (ไฟล์จากเครื่อง)';
+  $('#kup').title='เพิ่มคีย์ขึ้น 1 ขั้น (ไฟล์จากเครื่อง)';
+  $('#cfg').title='ตั้งค่าการค้นหา';
+  $('#q').title='พิมพ์ชื่อเพลง แล้วกด Enter เพื่อค้นหา';
+  $('#sb').onclick=search;
+  $('#q').addEventListener('keydown',e=>{
+   e.stopPropagation();
+   if(e.key==='Enter'){e.preventDefault();search()}
+   else if(e.key==='ArrowDown'&&$('#res .it')){e.preventDefault();$('#q').blur();kbdIndex=0;markKbd()}
+  });
+  // Keyboard operation for the search/queue window; mouse controls remain available.
+  let kbdIndex=-1;
+  const kbdItems=()=>$('#vq').hidden?[...$('#res').querySelectorAll('.it')]:[...$('#ql').querySelectorAll('.it')];
+  const markKbd=()=>{const a=kbdItems();a.forEach((el,i)=>el.classList.toggle('kbd-selected',i===kbdIndex));if(a[kbdIndex])a[kbdIndex].scrollIntoView({block:'nearest'})};
+  document.addEventListener('keydown',e=>{
+   const target=e.target,tag=(target.tagName||'').toUpperCase();
+   if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+   if(e.ctrlKey||e.metaKey||e.altKey)return;
+   const key=e.key.toLowerCase(),items=kbdItems();let used=true;
+   if(key==='arrowdown'||key==='arrowup'){
+    if(items.length){kbdIndex=key==='arrowdown'?Math.min(items.length-1,kbdIndex+1):Math.max(0,kbdIndex<0?0:kbdIndex-1);markKbd()}
+   }else if(key==='1'||key==='2'){
+    document.querySelector('.tabs [data-t="'+(key==='1'?'s':'q')+'"]').click();kbdIndex=-1;
+   }else if(key==='enter'&&items[kbdIndex]){
+    const el=items[kbdIndex];
+    if($('#vq').hidden){const b=el.querySelector(e.shiftKey?'[data-b]':'[data-a]');if(b)b.click()}
+    else{const b=el.querySelector('[data-n]');if(b)b.click()}
+    kbdIndex=-1;
+   }else if(key==='delete'&&!$('#vq').hidden&&items[kbdIndex]){
+    items[kbdIndex].querySelector('[data-x]')?.click();kbdIndex=-1;
+   }else if(key==='/'||key==='s'){
+    document.querySelector('.tabs [data-t="s"]').click();$('#q').focus();kbdIndex=-1;
+   }else if(key===' '||key==='k'){send({t:'pause'})}
+   else if(key==='n'){send({t:'next'})}
+   else if(key==='p'){send({t:'prev'})}
+   else if(key==='r'){send({t:'restart'})}
+   else if(key==='arrowleft'||key==='arrowright'){
+    const cur=Number($('#sk').value)||0;send({t:'seek',v:Math.max(0,cur+(key==='arrowright'?10:-10))});
+   }else if(key==='+'||key==='='){
+    const v=Math.max(0,Math.min(100,(Number($('#vo').value)||0)+5));$('#vo').value=v;$('#vn').textContent=v;send({t:'vol',v});
+   }else if(key==='-'){
+    const v=Math.max(0,Math.min(100,(Number($('#vo').value)||0)-5));$('#vo').value=v;$('#vn').textContent=v;send({t:'vol',v});
+   }else if(key==='['||key===']'){rate(key===']'?.25:-.25)}
+   else if(key==='escape'){if(onClose)onClose();else if(document.activeElement)document.activeElement.blur()}
+   else used=false;
+   if(used){e.preventDefault();e.stopPropagation()}
+  },true);
+  function render(){$('#nt').textContent=S.now?S.now.title:'ยังไม่มีเพลงที่เล่น';if(document.activeElement!==$('#vo')){$('#vo').value=S.vol==null?100:S.vol;$('#vn').textContent=$('#vo').value}$('#tq').textContent='คิว ('+S.queue.length+')';$('#pz').innerHTML=ic(S.playing?'pause':'play')+(S.playing?'พัก':'เล่น');
+   $('#now').innerHTML=S.now?`<div class="it now"><span>${esc(S.now.title)}<em>กำลังเล่น ความเร็ว x${S.rate}</em></span><div class="row"><button id="rs">เริ่มเพลงนี้ใหม่</button>${S.now.url?'':'<button id="fk">หาเวอร์ชันไม่มีเสียงร้อง</button>'}</div></div>`:'<p class="empty">ยังไม่มีเพลงที่เล่น ไปที่แท็บค้นหาเพื่อเพิ่มเพลง</p>';
+   if($('#rs'))$('#rs').onclick=()=>send({t:'restart'});
+   if($('#fk'))$('#fk').onclick=()=>{document.querySelector('.tabs [data-t="s"]').click();$('#q').value=S.now.title+' instrumental karaoke';search()};
+   $('#fx').hidden=!(S.now&&S.now.url);const F=S.fx||{v:100,b:0,t:0};[['fv',F.v,'%'],['fb',F.b,''],['ft',F.t,'']].forEach(([id,v,u])=>{if(document.activeElement!==$('#'+id)){$('#'+id).value=v;$('#'+id+'n').textContent=v+u}});
+   $('#ql').innerHTML=S.queue.map((x,i)=>`<div class="it"><span>${i+1}. ${esc(x.title)}</span><button data-u="${i}" title="เลื่อนเพลงขึ้นในคิว">ขึ้น</button><button data-n="${i}" title="คีย์ลัด: Enter — เล่นเพลงที่เลือก">เล่นเลย</button><button data-x="${i}" title="คีย์ลัด: Delete — ลบเพลงที่เลือก">ลบ</button></div>`).join('');
+   const on=(a,t)=>document.querySelectorAll('['+a+']').forEach(b=>b.onclick=()=>send({t,i:+b.getAttribute(a)}));on('data-u','up');on('data-n','now');on('data-x','rm')}
+  const status=ok=>{if(onClose){$('#cs').textContent='เล่นบนเครื่องนี้';return}
+   $('#cs').textContent=ok?(got?'เชื่อมต่อทีวีแล้ว':'ต่อเซิร์ฟเวอร์แล้ว รอทีวีตอบ'):(Date.now()-t0()>10000?'เชื่อมต่อไม่ได้ ลองสลับ Wi-Fi/เน็ตมือถือ':'กำลังเชื่อมต่อ')};
+  const T0=Date.now();t0=()=>T0;status(false);
+  render();
+  return{pos,render,status,gotState(){got=true},ready:()=>status(cls.some(c=>c.connected))};
+}
+
+function remote(){
+  const R=mountRemote($('#app'),o=>pub('/cmd',o));
+  const memberId=uid,memberName=LS.g('pkMemberName')||('สมาชิก '+uid.slice(-4).toUpperCase());
+  const presence=(online)=>{const payload=JSON.stringify({i:uid+Date.now().toString(36),d:{online,name:memberName}});cls.forEach(c=>c.connected&&c.publish(T+'/members/'+memberId,payload,{retain:true}))};
+  connect(s=>{if(s.pos){R.pos(s.pos);R.gotState();return}S=s;R.gotState();R.render();R.ready()},'/state',ok=>{R.status(ok);if(ok){pub('/cmd',{t:'hello'});presence(true)}});
+  window.addEventListener('pagehide',()=>presence(false));
+  setInterval(R.ready,2000);
+}
+
+function tv(){
+  const de=document.documentElement;
+  $('#app').innerHTML=`<div id="tv"><div id="player"></div><video id="lp" playsinline hidden></video><div id="lt" hidden></div>
+  <div id="click" hidden></div><div id="fl" hidden></div>
+  <div id="fq" hidden><div id="qm"></div><b>${room}</b></div>
+  <div id="ov"><div class="lb">
+   <div class="l"><p class="s">รหัสห้อง</p><h1>${room}</h1>
+    <p>สแกน QR ด้วยมือถือ หรือเลือกเพลงจากเครื่องนี้ก็ได้</p><p class="s" id="st">กำลังเชื่อมต่อ</p><div class="member-box"><h3>สมาชิกในห้อง <span id="memberCount">0</span></h3><div id="memberList" class="member-list"><span class="s">กำลังรอสมาชิกเข้าห้อง...</span></div></div><p class="s" style="font-size:13px;max-width:36em">คีย์ลัด: เว้นวรรค เล่น/หยุด, ลูกศรซ้าย-ขวา กรอ 10 วินาที, ลูกศรขึ้น-ลง ความดัง, N ถัดไป, P ก่อนหน้า, / ค้นหาเพลง, F เต็มจอ, Q ซ่อน QR, M ปิดเสียง</p><p class="s" style="font-size:12px">เวอร์ชัน 13</p>
+    <div class="btns"><button class="p" id="go">เริ่มใช้งาน</button><button id="pick">เลือกเพลงจากเครื่องนี้</button><button id="openSearch">เปิดหน้าค้นหาแยก</button><input id="homeJoinRoomCode" class="home-join-code" maxlength="20" placeholder="ใส่รหัสห้อง" aria-label="รหัสห้อง" autocomplete="off" autocapitalize="characters"><button id="homeJoinRoomBtn">เข้าห้อง</button><button id="newRoom">สร้างห้องใหม่</button></div></div>
+   <div class="r"><div id="qb"></div><p id="uu" class="s"></p>
+    ${isPub?'':'<p class="warn">หน้านี้เปิดจากไฟล์หรือเครื่องตัวเอง มือถือสแกนแล้วจะเข้าไม่ได้ อัปโหลดไฟล์ขึ้น GitHub Pages แล้ววาง URL ที่ได้ตรงนี้</p><div class="row"><input id="bi" placeholder="https://ชื่อ.github.io/Kara/karaoke.html" value="'+esc(LS.g('pkBase'))+'"><button id="bu" class="p">บันทึก</button></div>'}
+   </div></div>
+   <div id="tap" hidden><button class="p">แตะเพื่อเล่นเพลง</button></div></div>
+  <div id="bar" hidden><span id="bt"></span><button id="pk2">เลือกเพลง</button><button id="searchFloat">หน้าค้นหาแยก</button><button id="qrb">QR</button></div>
+  <div id="pn" hidden></div>`;
+  function draw(){const b=base();$('#qb').hidden=!b;if(!b){$('#uu').textContent='ใส่ URL หน้าเว็บก่อน QR จึงจะขึ้น';return}
+   const k=LS.g('pkKey'),u=b+'?r='+room,f=k?u+'#k='+encodeURIComponent(k):u;$('#uu').textContent=u;qr($('#qb'),f,240);qr($('#qm'),f,140,'L')}
+  draw();window.onKey=draw;
+  if($('#bu'))$('#bu').onclick=()=>{const v=$('#bi').value.trim().split('?')[0];if(/^https?:\/\//.test(v)){LS.s('pkBase',v);draw()}else $('#bi').value=''};
+  let yt,ready=false,started=false,ck,R,AC=null,fxN=null,showQ=true;
+  const members=new Map();function drawMembers(){const el=$('#memberList');if(!el)return;$('#memberCount').textContent=members.size;el.innerHTML=members.size?[...members.values()].map(n=>'<span class="member-chip">'+esc(n)+'</span>').join(''):'<span class="s">ยังไม่มีสมาชิก</span>'}
+  const lp=$('#lp'),loc=()=>!!(S.now&&S.now.url);
+  /* ระบบเสียงสำหรับไฟล์จากเครื่อง: แยกเสียงกลาง/ข้าง เพื่อตัดหรือเพิ่มเสียงร้อง + เบส/แหลม + คอมเพรสเซอร์กันแตก */
+  function buildFx(){const src=AC.createMediaElementSource(lp),sp=AC.createChannelSplitter(2),mg=AC.createChannelMerger(2);
+   const G=v=>{const g=AC.createGain();g.gain.value=v;return g},BQ=(t,f)=>{const b=AC.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=.7071;return b};
+   const mid=G(.5),sl=G(.5),sr=G(-.5),side=G(1),vg=G(1),sum=G(1),sp1=G(1),sn=G(-1),lo1=BQ('lowpass',180),lo2=BQ('lowpass',180),hi1=BQ('highpass',180),hi2=BQ('highpass',180);
+   src.connect(sp);sp.connect(mid,0);sp.connect(mid,1);sp.connect(sl,0);sp.connect(sr,1);sl.connect(side);sr.connect(side);
+   mid.connect(lo1);lo1.connect(lo2);lo2.connect(sum);mid.connect(hi1);hi1.connect(hi2);hi2.connect(vg);vg.connect(sum);
+   sum.connect(mg,0,0);sum.connect(mg,0,1);side.connect(sp1);sp1.connect(mg,0,0);side.connect(sn);sn.connect(mg,0,1);
+   const bass=AC.createBiquadFilter(),tre=AC.createBiquadFilter(),comp=AC.createDynamicsCompressor(),master=G(1);
+   bass.type='lowshelf';bass.frequency.value=120;tre.type='highshelf';tre.frequency.value=6000;
+   comp.threshold.value=-10;comp.knee.value=10;comp.ratio.value=8;comp.attack.value=.003;comp.release.value=.25;
+   mg.connect(bass);bass.connect(tre);tre.connect(master);master.connect(comp);comp.connect(AC.destination);fxN={vg,bass,tre,master}}
+  function ensureAudio(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();buildFx()}if(AC.state=='suspended')AC.resume()}catch(e){}}
+  function applyFx(){if(!fxN)return;const f=S.fx||{v:100,b:0,t:0};fxN.vg.gain.value=f.v/100;fxN.bass.gain.value=f.b;fxN.tre.gain.value=f.t}
+  /* ความดัง: ใช้เส้นโค้งกำลังสอง ขยับแท่งนิดเดียวก็ได้ยินต่าง (50 = ประมาณ -12 dB) */
+  function applyRate(){const r=S.rate*Math.pow(2,(S.key||0)/12);if(loc()){lp.preservesPitch=false;lp.mozPreservesPitch=false;lp.webkitPreservesPitch=false;lp.playbackRate=r}else if(ready){try{yt.setPlaybackRate(S.rate)}catch(e){}}}
+  function applyVol(){const v=(S.vol==null?100:S.vol)/100,g=v*v;if(loc()){if(fxN)fxN.master.gain.value=1.4*g;else lp.volume=g}else if(ready){try{yt.setVolume(Math.round(100*g))}catch(e){}}}
+  const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady=()=>yt=new YT.Player('player',{width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1},
+   events:{onReady:()=>{ready=true;if(!S.now&&S.queue.length){started=true;next()}},onError:()=>next(),onStateChange:e=>{if(e.data===0&&!loc())next();if(e.data===1)$('#tap').hidden=true}}});
+  lp.addEventListener('ended',()=>{if(loc())next()});lp.addEventListener('loadedmetadata',()=>{$('#lt').hidden=lp.videoWidth>0});
+  const push=()=>pub('/state',S,1);
+  function render(){if(started&&!S.now)$('#ov').hidden=false;$('#go').textContent=started?(S.now?'กลับไปที่วิดีโอ':'รอเพลง'):'เริ่มใช้งาน';
+   document.body.classList.toggle('st',started);$('#click').hidden=!S.now;$('#bar').hidden=!started;$('#fq').hidden=!(S.now&&showQ&&$('#ov').hidden);
+   const n=S.queue[0];$('#bt').textContent=(S.now?S.now.title:'')+(n?'   ต่อไป: '+n.title+' (อีก '+(S.queue.length-1)+' เพลง)':'');R&&R.render()}
+  function load(v){if(S.now){S.hist.push(S.now);S.hist=S.hist.slice(-20)}const ae=document.activeElement;S.now=v;S.playing=true;$('#ov').hidden=true;clearTimeout(ck);
+   if(v.url){if(ready){try{yt.stopVideo()}catch(e){}}$('#player').style.display='none';ensureAudio();lp.hidden=false;$('#lt').textContent=v.title;$('#lt').hidden=false;
+    lp.src=v.url;applyRate();const p=lp.play();p&&p.catch&&p.catch(()=>{$('#tap').hidden=false})}
+   else{lp.pause();lp.hidden=true;$('#lt').hidden=true;$('#player').style.display='';yt.loadVideoById(v.id);applyRate();
+    [300,1200,2500].forEach(t=>setTimeout(()=>{if(ae&&ae.focus&&document.activeElement&&document.activeElement.tagName=='IFRAME')ae.focus()},t));
+    ck=setTimeout(()=>{const s=yt.getPlayerState();if(s!==1&&s!==3)$('#tap').hidden=false},2500)}
+   applyVol();applyFx()}
+  function next(){const v=S.queue.shift();if(v&&(v.url||ready))load(v);else{if(v)S.queue.unshift(v);S.now=null;S.playing=false;if(ready)yt.stopVideo();lp.pause();lp.hidden=true;$('#lt').hidden=true;$('#player').style.display=''}render();push()}
+  function cmd(c){const q=S.queue,L=loc();
+   if(c.t=='add'){const it={id:c.id,title:c.title};c.next?q.unshift(it):q.push(it);if(!S.now&&ready){started=true;return next()}}
+   else if(c.t=='addfile'){ensureAudio();q.push({id:'f'+Date.now()+Math.random().toString(36).slice(2,5),title:c.title,url:c.url});if(!S.now){started=true;return next()}}
+   else if(c.t=='next')return next();
+   else if(c.t=='prev'){const h=S.hist[S.hist.length-1];if(h&&(ready||h.url)){S.hist.pop();if(S.now)q.unshift(S.now);S.now=null;load(h)}}
+   else if(c.t=='restart'){if(L)lp.currentTime=0;else if(ready)yt.seekTo(0)}
+   else if(c.t=='pause'){if(L){lp.paused?lp.play():lp.pause();S.playing=!lp.paused}else if(ready){S.playing?yt.pauseVideo():yt.playVideo();S.playing=!S.playing}}
+   else if(c.t=='rate'){S.rate=c.v;applyRate()}
+   else if(c.t=='key'){if(!L){R&&R.notify('การปรับคีย์แยกจากความเร็วรองรับเฉพาะไฟล์จากเครื่อง');return}S.key=Math.max(-6,Math.min(6,(S.key||0)+c.v));applyRate();R&&R.notify('คีย์ '+(S.key>0?'+':'')+S.key+' ขั้น · ความเร็วเสียงเปลี่ยนตาม')}
+   else if(c.t=='seek'){if(L)lp.currentTime=c.v;else if(ready)yt.seekTo(c.v,true)}
+   else if(c.t=='vol'){S.vol=c.v;applyVol()}
+   else if(c.t=='fx'){S.fx=Object.assign({v:100,b:0,t:0},S.fx);S.fx[c.k]=c.v;applyFx()}
+   else if(c.t=='rm')q.splice(c.i,1);
+   else if(c.t=='up'&&c.i>0)[q[c.i-1],q[c.i]]=[q[c.i],q[c.i-1]];
+   else if(c.t=='now'&&q[c.i]&&(ready||q[c.i].url))load(q.splice(c.i,1)[0]);
+   render();push()}
+  const closePn=()=>{$('#pn').hidden=true;document.body.classList.remove('pn')};
+  R=mountRemote($('#pn'),cmd,closePn);R.notify=mountRemote.notify;
+  connect(cmd,'/cmd',ok=>{$('#st').textContent=ok?'เชื่อมต่อแล้ว':'กำลังเชื่อมต่อ';if(ok)push()},(id,d)=>{if(d&&d.online)members.set(id,d.name||'สมาชิก');else members.delete(id);drawMembers()});
+  setInterval(()=>{if(!S.now)return;try{const p=loc()?{c:lp.currentTime,d:lp.duration||0}:(ready?{c:yt.getCurrentTime(),d:yt.getDuration()}:null);if(!p)return;R.pos(p);pub('/state',{pos:p})}catch(e){}},1000);
+  const fs=()=>{try{const f=de.requestFullscreen||de.webkitRequestFullscreen;f&&f.call(de)}catch(e){}};
+  let WL=null;const wake=async()=>{try{if(navigator.wakeLock&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&started)wake()});
+  const begin=()=>{ensureAudio();wake();if(!started){started=true;if(ready&&S.queue.length)next()}render()};
+  const go=()=>{if(!started){fs();begin()}else if(S.now)$('#ov').hidden=true;render()};
+  const pick=()=>{begin();$('#pn').hidden=false;document.body.classList.add('pn')};
+  const openSearchWindow=()=>{
+   closePn();
+   const b=base()||location.href.split('?')[0].split('#')[0];
+   const key=LS.g('pkKey');
+   const u=b+'?r='+encodeURIComponent(room)+(key?'#k='+encodeURIComponent(key):'');
+   const w=window.open(u,'PKKaraokeSearch','popup=yes,width=520,height=850,resizable=yes,scrollbars=yes');
+   if(!w)alert('เบราว์เซอร์บล็อกหน้าต่างค้นหา กรุณาอนุญาต Pop-up สำหรับเว็บไซต์นี้');
+   else try{w.focus()}catch(e){}
+  };
+  const togQ=()=>{showQ=!showQ;render()};
+  const joinFromHome=()=>{const code=($('#homeJoinRoomCode').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);if(code.length<3){toast('กรุณาใส่รหัสห้องอย่างน้อย 3 ตัว');$('#homeJoinRoomCode').focus();return}location.href=location.pathname+'?r='+encodeURIComponent(code.toLowerCase())};$('#homeJoinRoomBtn').addEventListener('click',joinFromHome);$('#homeJoinRoomCode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();joinFromHome()}});
+  $('#go').addEventListener('click',go);$('#pick').addEventListener('click',pick);$('#pk2').addEventListener('click',pick);$('#openSearch').addEventListener('click',openSearchWindow);$('#searchFloat').addEventListener('click',openSearchWindow);$('#qrb').addEventListener('click',togQ);$('#newRoom').addEventListener('click',()=>{if(confirm('สร้างห้องใหม่? รหัสห้องและ QR จะเปลี่ยน มือถือที่อยู่ห้องเดิมจะต้องสแกน QR ใหม่'))location.reload()});
+  $('#tap button').addEventListener('click',()=>{if(loc())lp.play();else if(ready)yt.playVideo();$('#tap').hidden=true});
+  let ft,ct,pv=100;
+  const toggleFs=()=>document.fullscreenElement?document.exitFullscreen():fs();
+  const flash=()=>{const f=$('#fl');f.innerHTML=ic(S.playing?'play':'pause');f.hidden=false;f.style.animation='none';void f.offsetWidth;f.style.animation='';clearTimeout(ft);ft=setTimeout(()=>f.hidden=true,700)};
+  const toggle=()=>{cmd({t:'pause'});flash()};
+  const seekBy=d=>{try{const c=loc()?lp.currentTime:yt.getCurrentTime();cmd({t:'seek',v:Math.max(0,c+d)})}catch(e){}};
+  const volBy=d=>cmd({t:'vol',v:Math.max(0,Math.min(100,(S.vol==null?100:S.vol)+d))});
+  const mute=()=>{const v=S.vol==null?100:S.vol;if(v>0){pv=v;cmd({t:'vol',v:0})}else cmd({t:'vol',v:pv||100})};
+  const openPick=()=>{pick();const t=document.querySelector('#pn .tabs [data-t="s"]');t&&t.click();setTimeout(()=>{const q=$('#q');q&&q.focus()},60)};
+  $('#click').addEventListener('click',()=>{clearTimeout(ct);ct=setTimeout(toggle,230)});
+  $('#click').addEventListener('dblclick',()=>{clearTimeout(ct);toggleFs()});
+  // Host keyboard: Space only toggles pause/play. Other shortcuts stay in search window.
+  document.addEventListener('keydown',e=>{
+   if(e.defaultPrevented||e.code!=='Space')return;
+   const tg=(e.target&&e.target.tagName||'').toUpperCase();
+   if(/INPUT|TEXTAREA|SELECT|BUTTON/.test(tg))return;
+   if(e.ctrlKey||e.metaKey||e.altKey)return;
+   e.preventDefault();toggle();
+  },true);
+  render();
+}
+
+// Small hover hint above buttons/controls (works for dynamically-rendered queue/search buttons too).
+(()=>{
+ const tip=document.createElement('div');tip.id='pk-hover-tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+ let active=null,showTimer=null;
+ const findTarget=node=>node&&node.closest&&node.closest('button,[role="button"],input,select,[data-tooltip]');
+ const place=el=>{if(!el||!tip.classList.contains('show'))return;const r=el.getBoundingClientRect();const w=tip.offsetWidth,h=tip.offsetHeight;let x=r.left+r.width/2; x=Math.max(w/2+8,Math.min(innerWidth-w/2-8,x));let y=r.top-8;if(y-h<6)y=Math.min(innerHeight-8,r.bottom+h+8);tip.style.left=x+'px';tip.style.top=y+'px';if(y>r.top)tip.style.transform='translate(-50%,0)';else tip.style.transform='translate(-50%,-100%)'};
+ const hide=()=>{clearTimeout(showTimer);active=null;tip.classList.remove('show')};
+ document.addEventListener('pointerover',e=>{const el=findTarget(e.target);if(!el||el===active)return;const raw=el.getAttribute('data-tooltip')||el.getAttribute('title')||el.getAttribute('aria-label');if(!raw)return;if(el.hasAttribute('title')){el.setAttribute('data-tooltip',raw);el.removeAttribute('title')}active=el;tip.textContent=raw;tip.classList.remove('show');clearTimeout(showTimer);showTimer=setTimeout(()=>{if(active===el){tip.classList.add('show');place(el)}},320)});
+ document.addEventListener('pointerout',e=>{if(!active)return;const to=e.relatedTarget;if(to&&active.contains(to))return;if(e.target===active||active.contains(e.target))hide()});
+ document.addEventListener('focusin',e=>{const el=findTarget(e.target);if(!el)return;const raw=el.getAttribute('data-tooltip')||el.getAttribute('title')||el.getAttribute('aria-label');if(!raw)return;if(el.hasAttribute('title')){el.setAttribute('data-tooltip',raw);el.removeAttribute('title')}active=el;tip.textContent=raw;tip.classList.add('show');place(el)});
+ document.addEventListener('focusout',hide);
+ addEventListener('scroll',()=>place(active),true);addEventListener('resize',()=>place(active));
+})();
+
+if(location.hash.slice(0,3)=='#k='){LS.s('pkKey',decodeURIComponent(location.hash.slice(3)));history.replaceState(null,'',location.pathname+location.search)}
+isRemote?remote():tv();
+</script></body></html>
